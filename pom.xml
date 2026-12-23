@@ -6,7 +6,7 @@
     <!-- 项目坐标：组织、制品名称和当前开发版本。 -->
     <groupId>io.github.jackfeicoder</groupId>
     <artifactId>codey</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.1.0</version>
     <name>CodeY</name>
     <description>A CLI coding agent built from scratch in Java.</description>
     <properties>

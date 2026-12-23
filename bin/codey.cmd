@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 rem Locate the executable JAR without changing the caller's working directory.
-set "CODEY_LAUNCH_JAR=%~dp0..\target\codey-0.1.0-SNAPSHOT.jar"
+set "CODEY_LAUNCH_JAR=%~dp0..\target\codey-0.1.0.jar"
 if not exist "%CODEY_LAUNCH_JAR%" (
     echo CodeY JAR is missing. Build it first: 1>&2
     echo   cd /d "%~dp0.." 1>&2

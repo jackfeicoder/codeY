@@ -1062,7 +1062,7 @@ mcp.json → 简短服务目录（名称、能力、估算定义 token）
 <a id="mcp-oauth"></a>
 ### MCP 通用诊断（已实现）
 
-**Windows 编码**：SDK 0.17.2 的 stdio 输入使用 JVM 默认字符集；Java 17 在部分 Windows 环境默认为 GBK，而 MCP 报文为 UTF-8。`bin/codey.cmd` 已显式设置 `-Dfile.encoding=UTF-8`，重新启动后生效。直接运行 JAR 时同样使用 `java -Dfile.encoding=UTF-8 -jar target/codey-0.1.0-SNAPSHOT.jar`，否则中文/emoji 可能在进入模型前乱码。终端原生编码仍由 CLI 单独处理；模型推测还原乱码不等于拿到了原始内容。
+**Windows 编码**：SDK 0.17.2 的 stdio 输入使用 JVM 默认字符集；Java 17 在部分 Windows 环境默认为 GBK，而 MCP 报文为 UTF-8。`bin/codey.cmd` 已显式设置 `-Dfile.encoding=UTF-8`，重新启动后生效。直接运行 JAR 时同样使用 `java -Dfile.encoding=UTF-8 -jar target/codey-0.1.0.jar`，否则中文/emoji 可能在进入模型前乱码。终端原生编码仍由 CLI 单独处理；模型推测还原乱码不等于拿到了原始内容。
 
 所有 MCP 服务共用诊断链路，无需新增命令或配置。工具失败时，控制台自动显示错误类别、服务名、失败阶段和耗时，例如：
 
@@ -1381,19 +1381,19 @@ codey
 
 ```shell
 mvn clean verify
-java -jar target/codey-0.1.0-SNAPSHOT.jar
-java -jar target/codey-0.1.0-SNAPSHOT.jar --help
-java -jar target/codey-0.1.0-SNAPSHOT.jar --version
-java -jar target/codey-0.1.0-SNAPSHOT.jar --check-config
-java -jar target/codey-0.1.0-SNAPSHOT.jar --list-models
-java -jar target/codey-0.1.0-SNAPSHOT.jar --check-config --profile qwen
-java -jar target/codey-0.1.0-SNAPSHOT.jar --prompt "你好，介绍一下你自己"
-java -jar target/codey-0.1.0-SNAPSHOT.jar --prompt "解释 Java record" --profile qwen
-java -jar target/codey-0.1.0-SNAPSHOT.jar --chat
-java -jar target/codey-0.1.0-SNAPSHOT.jar --chat --profile qwen
-java -jar target/codey-0.1.0-SNAPSHOT.jar --chat --workspace "E:\projects\demo" --title "项目开发"
-java -jar target/codey-0.1.0-SNAPSHOT.jar --chat --no-workspace
-java -jar target/codey-0.1.0-SNAPSHOT.jar --chat --resume "项目开发"
+java -jar target/codey-0.1.0.jar
+java -jar target/codey-0.1.0.jar --help
+java -jar target/codey-0.1.0.jar --version
+java -jar target/codey-0.1.0.jar --check-config
+java -jar target/codey-0.1.0.jar --list-models
+java -jar target/codey-0.1.0.jar --check-config --profile qwen
+java -jar target/codey-0.1.0.jar --prompt "你好，介绍一下你自己"
+java -jar target/codey-0.1.0.jar --prompt "解释 Java record" --profile qwen
+java -jar target/codey-0.1.0.jar --chat
+java -jar target/codey-0.1.0.jar --chat --profile qwen
+java -jar target/codey-0.1.0.jar --chat --workspace "E:\projects\demo" --title "项目开发"
+java -jar target/codey-0.1.0.jar --chat --no-workspace
+java -jar target/codey-0.1.0.jar --chat --resume "项目开发"
 ```
 
 构建生成的 JAR 已包含 Jackson 与 JLine 运行依赖，直接使用 `java -jar` 即可。`--prompt` 执行无工作区任务；`--chat` 每轮发送基础提示词、成功历史和当前问题，工作区会话提供六个文件工具与 execute_command。两种入口默认流式输出正文，展示简洁调用进度，都会向选中平台发送真实请求；输出被截断时提示 `finish_reason=length`。
@@ -1426,7 +1426,7 @@ java -jar target/codey-0.1.0-SNAPSHOT.jar --chat --resume "项目开发"
 读取工作区文件示例：
 
 ```shell
-java -jar target/codey-0.1.0-SNAPSHOT.jar --chat --workspace . --title 了解项目
+java -jar target/codey-0.1.0.jar --chat --workspace . --title 了解项目
 ```
 
 进入后输入“请看看配置功能是怎么实现的”。模型可用 `list_files` 了解结构，或用 `search_file` 按名称、`grep_code` 按正文定位，再用 `read_file` 阅读；目录探索有深度、扫描量与输出限制，需要时继续查看具体子目录。可在临时工作区继续输入“创建 notes/demo.txt，内容为 hello”，再输入“读取后仅把 hello 改成你好，保留其他内容”，验证 write_file/read_file/edit_file；实际工具选择由模型决定，控制台显示真实调用。项目可进一步使用 execute_command 运行已有编译/测试命令，遵循当前审批模式。旧会话保留旧系统提示词，`/new` 或 `/clear` 可加载最新工具使用指导。
@@ -1445,7 +1445,7 @@ java -jar target/codey-0.1.0-SNAPSHOT.jar --chat --workspace . --title 了解项
 
 ```powershell
 mvn -q verify
-Copy-Item target/codey-0.1.0-SNAPSHOT.jar target/bench-runtime.jar
+Copy-Item target/codey-0.1.0.jar target/bench-runtime.jar
 javac -encoding UTF-8 -cp target/bench-runtime.jar -d target/bench-classes scripts/benchmarks/ResumeBenchmark.java
 java -cp "target/bench-classes;target/bench-runtime.jar" ResumeBenchmark probe target/resume-eval/2026-11-11/probes
 java -cp "target/bench-classes;target/bench-runtime.jar" ResumeBenchmark local target/resume-eval/2026-11-11/local-final

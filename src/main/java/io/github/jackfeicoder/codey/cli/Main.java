@@ -64,7 +64,7 @@ public final class Main {
     /** args 是命令行参数；帮助/版本不依赖配置，其余操作按选择加载配置。 */
     public static void main(String[] args) {
         if (args.length == 1 && "--version".equals(args[0])) {
-            System.out.println("CodeY 0.1.0-SNAPSHOT");
+            System.out.println("CodeY 0.1.0");
             return;
         }
         if (args.length == 1 && "--help".equals(args[0])) {
@@ -341,15 +341,15 @@ public final class Main {
                 Status: model profiles, persistent conversations, six file tools and execute_command are available.
 
                 Usage:
-                  java -jar target/codey-0.1.0-SNAPSHOT.jar
-                  java -jar target/codey-0.1.0-SNAPSHOT.jar [--help | --version]
-                  java -jar target/codey-0.1.0-SNAPSHOT.jar --list-models [--profile ALIAS]
-                  java -jar target/codey-0.1.0-SNAPSHOT.jar --check-config [--profile ALIAS]
-                  java -jar target/codey-0.1.0-SNAPSHOT.jar --prompt "YOUR QUESTION" [--profile ALIAS]
-                  java -jar target/codey-0.1.0-SNAPSHOT.jar --chat [--profile ALIAS]
-                  java -jar target/codey-0.1.0-SNAPSHOT.jar --chat --workspace PATH [--title TITLE]
-                  java -jar target/codey-0.1.0-SNAPSHOT.jar --chat --no-workspace [--title TITLE]
-                  java -jar target/codey-0.1.0-SNAPSHOT.jar --chat --resume ID_OR_TITLE [--profile ALIAS]
+                  java -jar target/codey-0.1.0.jar
+                  java -jar target/codey-0.1.0.jar [--help | --version]
+                  java -jar target/codey-0.1.0.jar --list-models [--profile ALIAS]
+                  java -jar target/codey-0.1.0.jar --check-config [--profile ALIAS]
+                  java -jar target/codey-0.1.0.jar --prompt "YOUR QUESTION" [--profile ALIAS]
+                  java -jar target/codey-0.1.0.jar --chat [--profile ALIAS]
+                  java -jar target/codey-0.1.0.jar --chat --workspace PATH [--title TITLE]
+                  java -jar target/codey-0.1.0.jar --chat --no-workspace [--title TITLE]
+                  java -jar target/codey-0.1.0.jar --chat --resume ID_OR_TITLE [--profile ALIAS]
 
                 Configuration:
                   Process environment > CODEY_CONFIG_DIR .env (or startup-directory .env) > defaults.

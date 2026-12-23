@@ -8,9 +8,29 @@ CodeY 通过兼容 OpenAI Chat Completions 的接口接入模型。你可以让�
 
 ## 快速开始
 
-需要 **JDK 17+**、**Maven 3.9+** 和一个支持工具调用的 Chat Completions 服务。使用流式响应时，服务还需支持 SSE。
+### 下载发行版
 
-### 1. 获取源码并构建
+从 [GitHub Releases](https://github.com/jackfeicoder/codeY/releases/latest) 下载对应平台的便携包，解压后保留整个目录。便携包包含 Java 运行时。已安装 Java 17+ 的用户也可以直接下载通用 JAR。
+
+| 平台 | 启动命令（在解压目录执行） |
+| --- | --- |
+| Windows x64 | `.\codey\codey.exe --version` |
+| Linux x64 | `./codey/bin/codey --version` |
+| macOS Apple Silicon | `./codey.app/Contents/MacOS/codey --version` |
+| 通用 JAR | `java -jar codey-0.1.0.jar --version` |
+
+Windows x64 也可以下载并检查 [安装脚本](install.ps1)，在 PowerShell 中运行以下命令。
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/jackfeicoder/codeY/v0.1.0/install.ps1 -OutFile install.ps1
+.\install.ps1
+```
+
+脚本校验 ZIP 的 SHA-256，将 CodeY 安装到用户目录并更新用户 PATH。重新打开终端后用 `codey --version` 检查。脚本默认将配置放在 `~/.codey/.env`，已有 `CODEY_CONFIG_DIR` 时请检查该目录的配置。
+
+### 从源码构建（可选）
+
+需要 **JDK 17+**、**Maven 3.9+** 和一个支持工具调用的 Chat Completions 服务。使用流式响应时，服务还需支持 SSE。
 
 ```sh
 git clone https://github.com/jackfeicoder/codeY.git
@@ -18,9 +38,9 @@ cd codeY
 mvn package
 ```
 
-### 2. 配置模型
+### 配置模型
 
-在仓库根目录创建 `.env`。下面用 `gateway` 作为本地配置名称，请将服务地址、密钥和模型 ID 换成服务商提供的值。已有配置时只需补充缺少的字段。
+在 `CODEY_CONFIG_DIR` 指定的目录（默认使用启动目录）创建 `.env`。下面用 `gateway` 作为本地配置名称，请将服务地址、密钥和模型 ID 换成服务商提供的值。已有配置时只需补充缺少的字段。
 
 ```dotenv
 CODEY_PROFILE_NAMES=gateway
@@ -34,13 +54,13 @@ CODEY_PROFILE_GATEWAY_MODEL=YOUR_MODEL_ID
 - 多模型、免认证本地服务和搜索服务配置见 [`.env.example`](.env.example)。
 - 要启用基于模型窗口的预算检查和自动压缩，请参考 [`models.example.json`](models.example.json) 创建 `models.json`，将 `profile` 和 `modelId` 与上面的配置对应，并填写模型实际支持的窗口大小。
 
-### 3. 检查配置并启动
+### 检查配置并启动
 
-在仓库根目录运行以下命令。第一条只校验本地配置，第二条以当前仓库为工作区开启交互会话。
+安装脚本用户可执行 `codey --check-config` 和 `codey --chat --workspace .`。便携版使用表中的启动路径并替换参数。以下命令适用于源码构建。第一条只校验本地配置，第二条以当前仓库为工作区开启交互会话。
 
 ```sh
-java -jar target/codey-0.1.0-SNAPSHOT.jar --check-config
-java -jar target/codey-0.1.0-SNAPSHOT.jar --chat --workspace .
+java -jar target/codey-0.1.0.jar --check-config
+java -jar target/codey-0.1.0.jar --chat --workspace .
 ```
 
 可以先让 CodeY 分析自己的代码。
@@ -49,7 +69,7 @@ java -jar target/codey-0.1.0-SNAPSHOT.jar --chat --workspace .
 从 AgentLoop 开始，追踪一次 read_file 调用。列出经过的类和方法，说明结果如何回到下一轮模型请求。只读代码，不修改文件。
 ```
 
-要分析其他项目，把 `.` 换成项目目录。直接运行 `java -jar target/codey-0.1.0-SNAPSHOT.jar` 可打开最近会话列表。Windows 用户也可以[配置全局 codey 命令](docs/reference.md#global-cmd)。
+要分析其他项目，把 `.` 换成项目目录。直接运行 `java -jar target/codey-0.1.0.jar` 可打开最近会话列表。Windows 用户也可以[配置全局 codey 命令](docs/reference.md#global-cmd)。
 
 > [!IMPORTANT]
 > 默认的 `ask` 模式允许普通工作区编辑。请在可信项目中运行，并在执行命令前检查审批内容。CodeY 尚未提供操作系统级沙箱，取消任务不会回滚已写入的文件或已完成的外部操作。
